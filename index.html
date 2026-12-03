@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SurSaathi — singing practice</title>
+  <meta name="theme-color" content="#0f1218">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SurSaathi">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">SurSaathi <small>your singing teacher</small></div>
+  <div class="hdr">
+    <span id="saBadge" class="badge" title="Your Sa (home note)">Sa: not set</span>
+    <button id="droneBtn" title="Tanpura drone on/off">Tanpura ▶</button>
+    <details id="settings" class="settings"><summary>⚙ Settings</summary><div class="set-body">
+    <label title="Tanpura volume">🎻 <input type="range" id="droneVol" min="0" max="1" step="0.05"></label>
+    <label title="Teacher voice volume">🗣 <input type="range" id="voiceVol" min="0" max="1" step="0.05"></label>
+    <label>Speed
+      <select id="speed"><option value="0.75">Slow</option><option value="1">Normal</option><option value="1.25">Fast</option></select>
+    </label>
+    <label>Level <select id="tol"></select></label>
+    <label title="With headphones the tanpura keeps playing while you sing"><input type="checkbox" id="headphones"> Headphones</label>
+    <button id="cloudBtn" title="Save progress to your private GitHub repository">☁️ Cloud save</button>
+    </div></details>
+    <span id="micStatus" class="mic off">Mic off</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="lessonList"></nav>
+
+  <main>
+    <section id="lessonCard" class="card">
+      <h2 id="lTitle">Choose a lesson</h2>
+      <p id="lWhy" class="why"></p>
+      <p id="lHow" class="how"></p>
+      <div id="lExtra"></div>
+      <div id="quizBox"></div>
+      <div class="controls">
+        <button id="startBtn" class="primary">Practice<span class="kb"> (Space)</span></button>
+        <button id="testBtn" class="test">Take test</button>
+        <button id="againBtn" disabled>Again<span class="kb"> (R)</span></button>
+        <button id="nextBtn" disabled>Next<span class="kb"> (Space)</span></button>
+        <button id="stopBtn" disabled>Stop<span class="kb"> (Esc)</span></button>
+      </div>
+    </section>
+
+    <section class="live">
+      <div class="meter card">
+        <div id="status" class="status idle">Press Start</div>
+        <div id="bigSwar" class="big">–</div>
+        <div id="subNote" class="sub">&nbsp;</div>
+        <div class="needle-wrap">
+          <div class="zones"><i class="r"></i><i class="y"></i><i class="g"></i><i class="y"></i><i class="r"></i></div>
+          <div id="needle"></div>
+        </div>
+        <div class="scale"><span>low</span><span>sur</span><span>high</span></div>
+        <div id="centsText" class="cents">&nbsp;</div>
+        <div class="level"><div id="levelBar"></div></div>
+      </div>
+      <div class="graph card"><canvas id="graph"></canvas></div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <div class="res-top"><div id="scoreBox" class="score"></div><div id="chips" class="chips"></div></div>
+      <ul id="tips" class="tips"></ul>
+      <div id="summary"></div>
+    </section>
+    <section id="harmonium" class="card">
+      <div class="harm-top">
+        <b>Harmonium</b>
+        <span class="oct">Octave <span id="octBtns"></span></span>
+        <span class="hint">Keys: A S D F G H J K L ; = white · W E T Y U O P = black · number = octave (3 = C3)</span>
+        <label>Play <select id="chordMode">
+          <option value="single">Single swar</option>
+          <option value="major">Major chord (Sa Ga Pa)</option>
+          <option value="minor">Minor chord (Sa komal-Ga Pa)</option>
+          <option value="fifth">Sa + Pa (power)</option>
+        </select></label>
+      </div>
+      <div id="keys" class="keys"></div>
+      <div id="harmInfo" class="harm-info">&nbsp;</div>
+    </section>
+
+  </main>
+</div>
+<dialog id="cloudDlg">
+  <h3>☁️ Cloud save (GitHub)</h3>
+  <p>Saves every practice and your progress to your <b>private</b> GitHub repository, so the Mac and iPhone share one progress and your teacher (Claude) can review all of it. Do this once on each device.</p>
+  <ol>
+    <li>On GitHub, create a token: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+    <li>Name: <i>SurSaathi</i>. Expiration: 1 year. Repository access: <b>Only select repositories → sursaathi-progress</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Generate, copy the token.</li>
+    <li>Paste it below and press Connect. The token stays only on this device.</li>
+  </ol>
+  <label>Repository <input id="cloudRepo" autocomplete="off" spellcheck="false"></label>
+  <label>Token <input id="cloudToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+  <div id="cloudMsg" class="cloudmsg"></div>
+  <div class="controls">
+    <button id="cloudConnect" class="primary">Connect</button>
+    <button id="cloudSyncNow">Sync now</button>
+    <button id="cloudOff">Disconnect</button>
+    <button id="cloudClose">Close</button>
+  </div>
+</dialog>
+<footer><span id="saveStatus"></span><span class="hint">Use headphones for best results · Space = start/next · R = again · Esc = stop</span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

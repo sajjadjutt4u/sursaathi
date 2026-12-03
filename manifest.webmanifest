@@ -1,0 +1,14 @@
+{
+  "name": "SurSaathi — singing teacher",
+  "short_name": "SurSaathi",
+  "description": "Learn to sing with sargam: live pitch meter, tanpura, harmonium and step-by-step lessons. Works offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1218",
+  "theme_color": "#0f1218",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
